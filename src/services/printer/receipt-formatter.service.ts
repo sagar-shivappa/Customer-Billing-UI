@@ -37,6 +37,11 @@ export class ReceiptFormatterService {
 
     data.push('\x1B\x40');
 
+    if (is80mm) {
+      // Double height, normal width
+      data.push('\x1D\x21\x01');
+    }
+
     // =========================
     // CUSTOMER RECEIPT
     // =========================
@@ -46,14 +51,16 @@ export class ReceiptFormatterService {
 
     if (owner?.shopName) {
       if (is80mm) {
-        // 80mm: larger + bold company name
-        data.push('\x1B\x45\x01'); // Bold ON
-        data.push('\x1D\x21\x11'); // Double width + double height
+        // Shop name: Double width + double height + bold
+        data.push('\x1B\x45\x01');
+        data.push('\x1D\x21\x11');
+
         data.push(`${owner.shopName}\n`);
-        data.push('\x1D\x21\x00'); // Normal size
-        data.push('\x1B\x45\x00'); // Bold OFF
+
+        // Return to overall 80mm text size
+        data.push('\x1D\x21\x01');
+        data.push('\x1B\x45\x00');
       } else {
-        // 58mm: existing bold company name
         data.push('\x1B\x45\x01');
         data.push(`${owner.shopName}\n`);
         data.push('\x1B\x45\x00');
@@ -77,7 +84,10 @@ export class ReceiptFormatterService {
     // BILL DETAILS
     data.push(...this.formatBillDetails(bill, layout, is80mm));
 
+    // =========================
     // TOTALS
+    // =========================
+
     data.push('\x1B\x61\x00');
 
     if (owner.includeGst) {
@@ -98,31 +108,29 @@ export class ReceiptFormatterService {
 
     data.push(this.separator(layout));
 
+    // =========================
     // GRAND TOTAL
-    if (is80mm) {
-      data.push('\x1B\x61\x01');
-      data.push('\x1B\x45\x01');
+    // =========================
 
-      data.push(`GRAND TOTAL: Rs.${grandTotal}\n`);
+    data.push(is80mm ? '\x1B\x61\x01' : '\x1B\x61\x02');
 
-      data.push('\x1D\x21\x00');
-      data.push('\x1B\x45\x00');
-    } else {
-      data.push('\x1B\x61\x02');
-      data.push('\x1B\x45\x01');
+    data.push('\x1B\x45\x01'); // Bold ON
 
-      data.push(`GRAND TOTAL: Rs.${grandTotal}\n`);
+    data.push(`GRAND TOTAL: Rs.${grandTotal}\n`);
 
-      data.push('\x1B\x45\x00');
-    }
+    data.push('\x1B\x45\x00'); // Bold OFF
 
     data.push(this.separator(layout));
 
+    // =========================
     // FOOTER
+    // =========================
+
     data.push('\x1B\x61\x01');
 
     data.push('Thank You, Visit Again\n');
     data.push('\n\n\n');
+    data.push('!!!!!!!!!!!!!!!!!!!!!\n');
 
     // CUT CUSTOMER RECEIPT
     data.push('\x1D\x56\x00');
@@ -133,6 +141,11 @@ export class ReceiptFormatterService {
 
     if (owner?.printOrderCopy) {
       data.push('\x1B\x40');
+
+      if (is80mm) {
+        // Reapply double height after printer reset
+        data.push('\x1D\x21\x01');
+      }
 
       // CENTER
       data.push('\x1B\x61\x01');
@@ -152,15 +165,19 @@ export class ReceiptFormatterService {
     return data;
   }
 
+  // =========================
+  // BILL DETAILS
+  // =========================
+
   private formatBillDetails(bill: Billing, layout: ReceiptLayout, is80mm: boolean): string[] {
     const data: string[] = [];
 
-    // BILL DETAILS
     data.push('\x1B\x61\x00');
 
-    data.push('\x1B\x45\x01'); // Bold ON
+    // BILL NUMBER - BOLD
+    data.push('\x1B\x45\x01');
     data.push(`BILL NO: ${bill.billNumber}\n`);
-    data.push('\x1B\x45\x00'); // Bold OFF
+    data.push('\x1B\x45\x00');
 
     data.push(`Date    : ${this.formatDate(bill.saleDate)}\n`);
 
@@ -191,6 +208,10 @@ export class ReceiptFormatterService {
 
     return data;
   }
+
+  // =========================
+  // TOTAL ROW
+  // =========================
 
   private formatTotalRow(label: string, amount: number, layout: ReceiptLayout): string {
     const sign = amount < 0 ? '-' : '';

@@ -1,6 +1,6 @@
 {
-  "name": "customer-billing-ui",
-  "version": "1.1.1",
+  "name": "customer-billing",
+  "version": "1.0.0",
   "description": "AshRaya Billing Software",
   "author": {
     "name": "AshRaya Software Solutions"
