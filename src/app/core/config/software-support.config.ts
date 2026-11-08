@@ -25,7 +25,7 @@ export const SOFTWARE_SUPPORT_CONFIG: SoftwareSupportConfig = {
     phone: '9964449607',
   },
 
-  supportEmail: 'shivappasagar@gmail.com',
+  supportEmail: 'ashraya.softwares@gmail.com',
 
   logoPath: 'images/logo.png',
 };

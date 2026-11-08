@@ -17,7 +17,7 @@ import { ReportsService, TransactionFilters } from '../../../services/report.ser
 import { finalize } from 'rxjs';
 import { ConfirmDialogComponent } from '../../../shared/confirm-dialog/confirm-dialog';
 import { BillingService } from '../../../services/billing.service';
-import { Billing } from '../../../models/bill.model';
+import { Billing, BillingResponse } from '../../../models/bill.model';
 import { PrinterService } from '../../../services/printer/printer.service';
 
 type DateFilter = 'today' | 'week' | 'month' | 'custom';
@@ -334,10 +334,10 @@ export class ReportTransactions {
         .updatePaymentType(transaction._id, paymentType)
         .pipe(finalize(() => this.loading.set(false)))
         .subscribe({
-          next: (updatedBill) => {
+          next: (updatedBill: BillingResponse) => {
             // Update the transaction locally
             this.transactions.update((transactions) =>
-              transactions.map((item) => (item._id === transaction._id ? updatedBill : item)),
+              transactions.map((item) => (item._id === transaction._id ? updatedBill.data : item)),
             );
 
             // Remove pending change
@@ -349,7 +349,7 @@ export class ReportTransactions {
 
             // Update currently opened transaction, if any
             if (this.selectedTransaction()?._id === transaction._id) {
-              this.selectedTransaction.set(updatedBill);
+              this.selectedTransaction.set(updatedBill.data);
             }
           },
 

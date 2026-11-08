@@ -158,9 +158,12 @@ export class BillingService {
     };
   }
 
-  updatePaymentType(billId: string, paymentType: 'Cash' | 'UPI'): Observable<Billing> {
-    return this.http.patch<Billing>(`${app_config.API_BASE_URL}/api/billing/${billId}/payment`, {
-      paymentType,
-    });
+  updatePaymentType(billId: string, paymentType: 'Cash' | 'UPI'): Observable<BillingResponse> {
+    return this.http.patch<BillingResponse>(
+      `${app_config.API_BASE_URL}/api/billing/${billId}/payment`,
+      {
+        paymentType,
+      },
+    );
   }
 }
