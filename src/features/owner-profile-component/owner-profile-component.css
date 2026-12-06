@@ -1,0 +1,66 @@
+.form-grid {
+  display: grid;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+mat-card {
+  background: var(--app-surface);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.setting-card {
+  min-width: 0;
+}
+
+.setting-header {
+  display: flex;
+  align-items: center;
+}
+
+.setting-header button {
+  flex-shrink: 0;
+}
+
+.setting-card mat-form-field {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.stock-management,
+.gst-management {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stock-management p {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gst-management mat-form-field {
+  width: 180px;
+}
+
+.button-row {
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .settings-row {
+    grid-template-columns: 1fr;
+  }
+}

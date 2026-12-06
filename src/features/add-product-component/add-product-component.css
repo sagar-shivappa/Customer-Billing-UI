@@ -1,0 +1,54 @@
+.page-container {
+  padding: 24px;
+  color: var(--app-text);
+}
+
+.form-card {
+  max-width: 800px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--app-primary);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  opacity: 0.8;
+}
+
+.link-button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.new-category {
+  display: flex;
+  gap: 10px;
+}
+
+.action {
+  display: flex;
+  justify-content: space-between;
+}
+
+mat-card-header {
+  padding: 5px;
+}

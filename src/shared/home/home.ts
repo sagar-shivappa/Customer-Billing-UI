@@ -1,13 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { Header } from '../header/header';
 import { Sidenav } from '../sidenav/sidenav';
-import { Footer } from '../footer/footer';
 import { RouterOutlet } from '@angular/router';
-import { BillPanel } from '../bill-panel/bill-panel';
+import { AppLoaderComponent } from '../app-loader/app-loader';
 
 @Component({
   selector: 'app-home',
-  imports: [Header, Sidenav, Footer, RouterOutlet, BillPanel],
+  imports: [Header, Sidenav, RouterOutlet, AppLoaderComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

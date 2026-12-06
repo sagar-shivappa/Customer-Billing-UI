@@ -1,0 +1,195 @@
+<mat-card class="app-gradient-border">
+  <mat-card-header class="content-header">
+    <mat-card-title>Company Profile</mat-card-title>
+
+    <div class="license-status">
+      @if (currentExpiryDate) {
+        <div class="expiry-date">Expires: {{ currentExpiryDate }}</div>
+      } @else {
+        <span class="not-activated"> Not Activated </span>
+      }
+    </div>
+  </mat-card-header>
+
+  <hr />
+
+  <mat-card-content>
+    <form [formGroup]="profileForm" (ngSubmit)="save()">
+      <div class="form-grid">
+        <!-- Shop Name -->
+        <mat-form-field appearance="outline">
+          <mat-label>Shop Name</mat-label>
+
+          <input
+            matInput
+            formControlName="shopName"
+            placeholder="Enter shop name"
+            autocomplete="organization"
+          />
+
+          @if (profileForm.controls.shopName.hasError('required')) {
+            <mat-error>Shop name is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Address -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Address</mat-label>
+
+          <textarea
+            matInput
+            rows="1"
+            formControlName="address"
+            placeholder="Enter shop address"
+          ></textarea>
+
+          @if (profileForm.controls.address.hasError('required')) {
+            <mat-error>Address is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <!-- Pincode -->
+          <mat-form-field appearance="outline">
+            <mat-label>Pincode</mat-label>
+
+            <input
+              matInput
+              type="text"
+              maxlength="6"
+              formControlName="pinCode"
+              autocomplete="postal-code"
+            />
+
+            <mat-hint align="end"> {{ profileForm.controls.pinCode.value.length }}/6 </mat-hint>
+
+            @if (profileForm.controls.pinCode.hasError('required')) {
+              <mat-error>Pincode is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- GSTIN -->
+          <mat-form-field appearance="outline">
+            <mat-label>GSTIN</mat-label>
+
+            <input matInput formControlName="gstin" placeholder="Optional" autocomplete="off" />
+          </mat-form-field>
+        </div>
+        <hr />
+        <!-- Owner Settings -->
+        <div class="settings-row">
+          <!-- Stock Management -->
+          <div class="setting-card">
+            <div class="setting-header">
+              <mat-slide-toggle formControlName="stockManagement">
+                Stock Management
+              </mat-slide-toggle>
+
+              <button
+                mat-icon-button
+                type="button"
+                matTooltip="When enabled, product stock will be checked and automatically reduced when a bill is created."
+                aria-label="Stock Management information"
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flexible Pricing -->
+          <div class="setting-card">
+            <div class="setting-header">
+              <mat-slide-toggle formControlName="flexiblePricing">
+                Flexible Pricing
+              </mat-slide-toggle>
+
+              <button
+                mat-icon-button
+                type="button"
+                matTooltip="When enabled, the selling price can be adjusted for a bill without changing the product's master selling price."
+                aria-label="Flexible Pricing information"
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- GST Settings -->
+          <div class="setting-card">
+            <div class="setting-header">
+              <mat-slide-toggle formControlName="includeGst">
+                Include GST in Bills
+              </mat-slide-toggle>
+
+              <button
+                mat-icon-button
+                type="button"
+                matTooltip="When enabled, GST will be calculated and included in the bill total."
+                aria-label="GST information"
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </div>
+
+            @if (profileForm.controls.includeGst.value) {
+              <mat-form-field appearance="outline">
+                <mat-label>GST Percentage</mat-label>
+
+                <input
+                  matInput
+                  type="number"
+                  formControlName="gstPercentage"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                />
+
+                <span matTextSuffix>%</span>
+
+                @if (profileForm.controls.gstPercentage.hasError('required')) {
+                  <mat-error>GST percentage is required.</mat-error>
+                }
+
+                @if (
+                  profileForm.controls.gstPercentage.hasError('min') ||
+                  profileForm.controls.gstPercentage.hasError('max')
+                ) {
+                  <mat-error>GST percentage must be between 0 and 100.</mat-error>
+                }
+              </mat-form-field>
+            }
+          </div>
+          <!-- Order Copy -->
+          <div class="setting-card">
+            <div class="setting-header">
+              <mat-slide-toggle formControlName="printOrderCopy">
+                Print Order Copy
+              </mat-slide-toggle>
+
+              <button
+                mat-icon-button
+                type="button"
+                matTooltip="When enabled, an additional order copy will be printed after the customer receipt."
+                aria-label="Order Copy information"
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button
+          matButton="outlined"
+          type="submit"
+          [disabled]="profileForm.invalid || profileForm.pristine"
+        >
+          Save Profile
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<app-printer-settings />
