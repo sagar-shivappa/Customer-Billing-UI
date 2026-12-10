@@ -90,11 +90,8 @@ export class ReceiptFormatterService {
 
     data.push('\x1B\x61\x00');
 
-    if (owner.includeGst) {
+    if (owner.includeGst && gstPercentage > 0) {
       data.push(this.formatTotalRow('Subtotal', subtotal, layout));
-    }
-
-    if (gstPercentage > 0) {
       const halfGstPercentage = gstPercentage / 2;
 
       data.push(this.formatTotalRow(`SGST @ ${halfGstPercentage}%`, sgstAmount, layout));
@@ -104,9 +101,8 @@ export class ReceiptFormatterService {
 
     if (Math.abs(roundOff) >= 0.01) {
       data.push(this.formatTotalRow('Round Off', roundOff, layout));
+      data.push(this.separator(layout));
     }
-
-    data.push(this.separator(layout));
 
     // =========================
     // GRAND TOTAL
@@ -130,7 +126,7 @@ export class ReceiptFormatterService {
 
     data.push('Thank You, Visit Again\n');
     data.push('\n\n\n');
-    data.push('!!!!!!!!!!!!!!!!!!!!!\n');
+    data.push('.......................\n');
 
     // CUT CUSTOMER RECEIPT
     data.push('\x1D\x56\x00');
